@@ -1,13 +1,19 @@
-"""把 90 秒上台腳本轉成 PDF。"""
+"""把 docs/ 下的 Markdown 轉成 PDF。
 
+用法：python scripts/md_to_pdf.py [檔案名稱.md]
+預設：90秒腳本.md
+"""
+
+import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-MD = DOCS / "90秒腳本.md"
-OUT = DOCS / "90秒腳本.pdf"
+name = sys.argv[1] if len(sys.argv) > 1 else "90秒腳本.md"
+MD = DOCS / name
+OUT = DOCS / (MD.stem + ".pdf")
 
 raw = MD.read_text(encoding="utf-8")
 
