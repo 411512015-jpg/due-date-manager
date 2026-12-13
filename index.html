@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>到期日總管 — 所有繳費與截止日，一個畫面看完</title>
+<meta name="description" content="輸入一句話「房租 每月5號 8500」，自動解析成結構化提醒，紅黃綠燈標示快要到期的項目。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="logo">⏰</span>
+      <div>
+        <h1>到期日總管</h1>
+        <p class="tagline">所有繳費與截止日，一個畫面看完</p>
+      </div>
+    </div>
+    <div class="today">
+      <span class="today-label">今天</span>
+      <span class="today-date" id="todayDate">—</span>
+    </div>
+  </div>
+
+  <div class="stats" id="stats">
+    <div class="stat stat-red">
+      <span class="stat-num" id="statOverdue">0</span>
+      <span class="stat-label">已逾期</span>
+    </div>
+    <div class="stat stat-orange">
+      <span class="stat-num" id="statSoon">0</span>
+      <span class="stat-label">3 天內</span>
+    </div>
+    <div class="stat stat-yellow">
+      <span class="stat-num" id="statWeek">0</span>
+      <span class="stat-label">7 天內</span>
+    </div>
+    <div class="stat stat-money">
+      <span class="stat-num" id="statMoney">$0</span>
+      <span class="stat-label">本月要繳</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 新增區 -->
+  <section class="card add-card">
+    <form id="addForm" autocomplete="off">
+      <div class="add-row">
+        <input id="addInput" type="text"
+               placeholder="例如：房租 每月5號 8500"
+               aria-label="新增項目">
+        <button type="submit" class="btn-primary">＋ 新增</button>
+      </div>
+    </form>
+    <div class="examples">
+      <span class="examples-label">試試：</span>
+      <button class="chip" data-fill="房租 每月5號 8500">房租 每月5號 8500</button>
+      <button class="chip" data-fill="卡費 12/20 3200">卡費 12/20 3200</button>
+      <button class="chip" data-fill="圖書館還書 3天後">圖書館還書 3天後</button>
+      <button class="chip" data-fill="實習申請截止 12/18">實習申請截止 12/18</button>
+    </div>
+    <p class="parse-hint" id="parseHint" hidden></p>
+  </section>
+
+  <!-- 警報區 -->
+  <section class="alert-zone" id="alertZone" hidden>
+    <h2>🚨 這週要爆了</h2>
+    <ul id="alertList"></ul>
+  </section>
+
+  <!-- 清單區 -->
+  <section class="list-zone">
+    <div class="list-head">
+      <h2>接下來</h2>
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="all">全部</button>
+        <button class="filter" data-filter="month">本月</button>
+        <button class="filter" data-filter="recurring">每週/每月</button>
+      </div>
+    </div>
+    <ul id="itemList" class="items"></ul>
+    <p class="empty" id="emptyState" hidden>
+      還沒有項目。輸入一句話開始，例如 <code>房租 每月5號 8500</code>
+    </p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span class="foot-note">資料只存在你的瀏覽器（localStorage），不會上傳到任何伺服器。</span>
+    <div class="foot-actions">
+      <button class="btn-ghost" id="btnSample">載入範例</button>
+      <button class="btn-ghost" id="btnExport">匯出 JSON</button>
+      <button class="btn-ghost" id="btnImport">匯入 JSON</button>
+      <button class="btn-ghost danger" id="btnClear">清空</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
